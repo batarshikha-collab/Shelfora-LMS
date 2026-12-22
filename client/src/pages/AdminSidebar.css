@@ -1,0 +1,134 @@
+
+.admin-sidebar {
+  width: 260px;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  background: #123d32;
+  color: #f8f1e5;
+  padding: 25px 17px;
+  box-sizing: border-box;
+  transition: transform 0.3s ease;
+}
+
+.admin-sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 10px 30px;
+  color: #d6a36d;
+}
+
+.admin-sidebar-logo h2 {
+  margin: 0;
+  font-size: 21px;
+}
+
+.admin-sidebar-logo span {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #c5c9bd;
+}
+
+.admin-sidebar-label {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: #aabdb2;
+  padding: 10px 12px;
+}
+
+.admin-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 14px;
+  border-radius: 9px;
+  text-decoration: none;
+  color: #dce6dd;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.admin-nav-link:hover {
+  background: #285447;
+  color: white;
+}
+
+.admin-nav-link.active {
+  background: #c18a56;
+  color: #172e26;
+  font-weight: 700;
+}
+
+.admin-sidebar-bottom {
+  margin-top: auto;
+}
+
+.admin-logout-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 14px;
+  border: 1px solid #547064;
+  border-radius: 9px;
+  background: transparent;
+  color: #f8f1e5;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.admin-logout-btn:hover {
+  background: #a64d42;
+  border-color: #a64d42;
+}
+
+.admin-menu-toggle {
+  display: none;
+}
+
+.admin-sidebar-overlay {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .admin-sidebar {
+    transform: translateX(-100%);
+  }
+
+  .admin-sidebar.sidebar-open {
+    transform: translateX(0);
+  }
+
+  .admin-menu-toggle {
+    display: flex;
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 1100;
+    background: #123d32;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    cursor: pointer;
+  }
+
+  .admin-sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 900;
+    background: rgba(0, 0, 0, 0.5);
+  }
+}
