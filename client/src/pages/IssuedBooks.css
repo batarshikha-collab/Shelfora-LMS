@@ -1,0 +1,284 @@
+
+/* =====================================
+   ISSUE BOOK PAGE
+===================================== */
+
+.issue-book-page {
+  min-height: 100vh;
+  padding: 28px;
+  background: #f6f5ee;
+  color: #183d34;
+  box-sizing: border-box;
+}
+
+/* Heading */
+.issue-book-page h1 {
+  color: #183d34;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.issue-book-page p {
+  color: #475569;
+  font-size: 14px;
+}
+
+/* =====================================
+   SEARCH BAR - WHITE BACKGROUND
+===================================== */
+
+.issue-book-page input[type="search"],
+.issue-book-page input[type="text"],
+.issue-book-page input[type="date"],
+.issue-book-page input[type="number"],
+.issue-book-page input[type="email"],
+.issue-book-page input:not([type]),
+.issue-book-page .search-input,
+.issue-book-page .search-bar,
+.issue-book-page .search-bar input,
+.issue-book-page .search-box,
+.issue-book-page .search-box input {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 8px;
+  outline: none;
+}
+
+/* Search Placeholder */
+.issue-book-page input::placeholder,
+.issue-book-page .search-input::placeholder,
+.issue-book-page .search-bar input::placeholder,
+.issue-book-page .search-box input::placeholder {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  opacity: 1 !important;
+}
+
+/* Search Icon */
+.issue-book-page .search-bar svg,
+.issue-book-page .search-box svg,
+.issue-book-page .search-icon {
+  color: #000000 !important;
+  stroke: #000000 !important;
+}
+
+/* =====================================
+   ALL INPUT FIELDS
+===================================== */
+
+.issue-book-page input,
+.issue-book-page select,
+.issue-book-page textarea {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 8px;
+  padding: 11px 13px;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+/* Input Placeholder */
+.issue-book-page input::placeholder,
+.issue-book-page textarea::placeholder {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  opacity: 1 !important;
+}
+
+/* Dropdown */
+.issue-book-page select option {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+/* Focus */
+.issue-book-page input:focus,
+.issue-book-page select:focus,
+.issue-book-page textarea:focus {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  border-color: #15803d !important;
+  box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.12);
+}
+
+/* Labels */
+.issue-book-page label {
+  display: block;
+  color: #183d34;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.issue-book-page button {
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.issue-book-page button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.issue-book-page .primary-btn {
+  background: #166534;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 20px;
+  font-weight: 600;
+}
+
+.issue-book-page .primary-btn:hover {
+  background: #14532d;
+}
+
+.issue-book-page .secondary-btn {
+  background: #ffffff;
+  color: #183d34;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 11px 20px;
+  font-weight: 600;
+}
+
+/* =====================================
+   CARDS
+===================================== */
+
+.issue-book-page .issue-card {
+  background: #ffffff;
+  border: 1px solid #e2e8e0;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 3px 12px rgba(24, 61, 52, 0.06);
+}
+
+/* =====================================
+   TABLE
+===================================== */
+
+.issue-book-page table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+.issue-book-page th {
+  background: #e5eee5;
+  color: #183d34;
+  padding: 13px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.issue-book-page td {
+  padding: 13px;
+  color: #263d30;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 13px;
+}
+
+.issue-book-page tr:hover td {
+  background: #f8faf8;
+}
+
+/* =====================================
+   STATUS
+===================================== */
+
+.issue-book-page .status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.issue-book-page .status-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.issue-book-page .status-approved {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.issue-book-page .status-rejected {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* =====================================
+   ALL BOOK RECORDS SECTION
+===================================== */
+
+.issue-book-page .all-book-records,
+.issue-book-page .records-header,
+.issue-book-page .records-toolbar {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+/* All Book Records Heading */
+.issue-book-page .all-book-records h2,
+.issue-book-page .records-header h2 {
+  color: #000000 !important;
+}
+
+/* Description */
+.issue-book-page .all-book-records p,
+.issue-book-page .records-header p {
+  color: #000000 !important;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+  .issue-book-page {
+    padding: 16px;
+  }
+
+  .issue-book-page h1 {
+    font-size: 23px;
+  }
+
+  .issue-book-page table {
+    min-width: 650px;
+  }
+}
+/* Search Books Input - All Book Records */
+
+.issue-book-page input[placeholder*="Search"],
+.issue-book-page input[placeholder*="search"] {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  border: 1px solid #b8c8bc !important;
+}
+
+.issue-book-page input[placeholder*="Search"]::placeholder,
+.issue-book-page input[placeholder*="search"]::placeholder {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  opacity: 1 !important;
+}
