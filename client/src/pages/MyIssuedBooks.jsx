@@ -14,8 +14,8 @@ import {
 } from "lucide-react";
 import "./MyIssuedBooks.css";
 
-const API = "http://localhost:5000/api";
-const SERVER = "http://localhost:5000";
+const API = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+const SERVER = API.replace(/\/api\/?$/, "");
 
 function MyIssuedBooks() {
   const [books, setBooks] = useState([]);

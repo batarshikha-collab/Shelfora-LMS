@@ -36,6 +36,9 @@ import MyIssuedBooks from "./pages/MyIssuedBooks";
 
 import "./App.css";
 
+// API URL
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+
 // HOME PAGE
 function Home() {
   return (
@@ -130,8 +133,8 @@ function Login({ role, register = false }) {
 
     try {
       const endpoint = register
-        ? "http://localhost:5000/api/auth/register"
-        : "http://localhost:5000/api/auth/login";
+        ? `${API_URL}/auth/register`
+        : `${API_URL}/auth/login`;
 
       const payload = register
         ? { name, email, password }
@@ -393,33 +396,34 @@ function AppRoutes() {
           </ProtectedRoute>
         }
       />
-      <Route
-      path="/books"
-      element={
-     <ProtectedRoute role="admin">
-     <Books />
-     </ProtectedRoute>
-     }
-     />
 
       <Route
-      path="/students"
-      element={
-      <ProtectedRoute role="admin">
-      <Students />
-      </ProtectedRoute>
-      }
-     />
+        path="/books"
+        element={
+          <ProtectedRoute role="admin">
+            <Books />
+          </ProtectedRoute>
+        }
+      />
 
-      /* students Routes */
       <Route
-      path="/student-activity"
-      element={
-     <ProtectedRoute role="admin">
-     <StudentActivity />
-     </ProtectedRoute>
-     }
-    />
+        path="/students"
+        element={
+          <ProtectedRoute role="admin">
+            <Students />
+          </ProtectedRoute>
+        }
+      />
+
+      {/* STUDENT ACTIVITY */}
+      <Route
+        path="/student-activity"
+        element={
+          <ProtectedRoute role="admin">
+            <StudentActivity />
+          </ProtectedRoute>
+        }
+      />
 
       <Route
         path="/issued-books"
@@ -430,22 +434,22 @@ function AppRoutes() {
         }
       />
 
-     <Route
-     path="/reports"
-     element={
-     <ProtectedRoute role="admin">
-     <Reports />
-     </ProtectedRoute>
-     }
-/>
+      <Route
+        path="/reports"
+        element={
+          <ProtectedRoute role="admin">
+            <Reports />
+          </ProtectedRoute>
+        }
+      />
 
       <Route
-      path="/settings"
-      element={
-      <ProtectedRoute role="admin">
-      <Settings />
-      </ProtectedRoute>
-      }
+        path="/settings"
+        element={
+          <ProtectedRoute role="admin">
+            <Settings />
+          </ProtectedRoute>
+        }
       />
 
       {/* STUDENT BROWSE BOOKS */}
@@ -468,23 +472,23 @@ function AppRoutes() {
         }
       />
 
-    <Route
-    path="/reading-history"
-    element={
-    <ProtectedRoute role="student">
-    <ReadingHistory />
-    </ProtectedRoute>
-    }
-  />
+      <Route
+        path="/reading-history"
+        element={
+          <ProtectedRoute role="student">
+            <ReadingHistory />
+          </ProtectedRoute>
+        }
+      />
 
-   <Route
-   path="/profile"
-   element={
-   <ProtectedRoute role="student">
-   <MyProfile />
-  </ProtectedRoute>
-  }
- />
+      <Route
+        path="/profile"
+        element={
+          <ProtectedRoute role="student">
+            <MyProfile />
+          </ProtectedRoute>
+        }
+      />
 
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

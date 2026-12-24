@@ -14,7 +14,7 @@ import {
 import { DashboardLayout } from "./Dashboards";
 import "./Reports.css";
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 async function apiRequest(endpoint) {
   const token = localStorage.getItem("token");
