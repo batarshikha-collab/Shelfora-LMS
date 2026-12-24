@@ -37,6 +37,7 @@ import MyProfile from "./pages/MyProfile";
 import IssuedBooks from "./pages/IssuedBooks";
 import StudentBooks from "./pages/StudentBooks";
 import MyIssuedBooks from "./pages/MyIssuedBooks";
+import LIBRARY_IMAGE from "./assets/libraspace_library_hero.png";
 
 import {
   AdminDashboardView,
@@ -48,7 +49,7 @@ import "./App.css";
 const API_URL =
   import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
-const LIBRARY_IMAGE = "/src/assets/libraspace_library_hero.png";
+// const LIBRARY_IMAGE = "/src/assets/libraspace_library_hero.png";
 
 // HOME PAGE
 function Home() {

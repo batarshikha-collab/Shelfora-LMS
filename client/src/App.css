@@ -609,8 +609,6 @@ a {
   }
 }
 
-
-
 /* =====================================
    PREMIUM ADMIN LOGIN
 ===================================== */
@@ -646,7 +644,7 @@ a {
   color: #fff8e8;
   background:
     linear-gradient(rgba(5,35,25,.80),rgba(5,35,25,.72)),
-    url("/src/assets/libraspace_library_hero.png") center/cover;
+    url("./assets/libraspace_library_hero.png") center/cover;
 }
 
 .admin-brand-logo {
@@ -987,7 +985,6 @@ a {
   }
 }
 
-
 /* ================= STUDENT LOGIN PAGE ================= */
 
 .student-login-page {
@@ -1017,7 +1014,7 @@ a {
   overflow: hidden;
   background:
     linear-gradient(180deg, rgba(2, 35, 25, .90), rgba(2, 35, 25, .72)),
-    url("/src/assets/libraspace_library_hero.png") center/cover;
+    url("./assets/libraspace_library_hero.png") center/cover;
   color: #fff5d9;
 }
 
