@@ -5,7 +5,7 @@ import { Search, BookOpen, RefreshCw, Clock } from "lucide-react";
 import { DashboardLayout } from "./Dashboards";
 import "./ReadingHistory.css";
 
-const API = "http://localhost:5000/api";
+const API = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 function ReadingHistory() {
   const [history, setHistory] = useState([]);
