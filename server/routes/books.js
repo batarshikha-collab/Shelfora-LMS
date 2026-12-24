@@ -10,9 +10,8 @@ const { auth, adminOnly } = require("../middleware/auth");
 
 const router = express.Router();
 
-// =====================================
 // UPLOAD DIRECTORY
-// =====================================
+
 
 const uploadDirectory = path.join(
   __dirname,
@@ -25,9 +24,9 @@ if (!fs.existsSync(uploadDirectory)) {
   fs.mkdirSync(uploadDirectory, { recursive: true });
 }
 
-// =====================================
+
 // MULTER STORAGE
-// =====================================
+
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
@@ -47,9 +46,9 @@ const storage = multer.diskStorage({
   }
 });
 
-// =====================================
+
 // FILE FILTER
-// =====================================
+
 
 const fileFilter = (req, file, cb) => {
   if (file.fieldname === "coverImage") {
@@ -82,9 +81,9 @@ const upload = multer({
   }
 });
 
-// =====================================
+
 // UPLOAD MIDDLEWARE
-// =====================================
+
 
 const uploadBookFiles = (req, res, next) => {
   upload.fields([
@@ -107,9 +106,9 @@ const uploadBookFiles = (req, res, next) => {
   });
 };
 
-// =====================================
+
 // FILE HELPERS
-// =====================================
+
 
 function getUploadedPath(file) {
   if (!file) return "";
@@ -147,9 +146,9 @@ function cleanupRequestFiles(req) {
   }
 }
 
-// =====================================
+
 // GET ALL BOOKS
-// =====================================
+
 
 router.get("/", auth, async (req, res) => {
   try {
@@ -193,9 +192,9 @@ router.get("/", auth, async (req, res) => {
   }
 });
 
-// =====================================
+
 // ADD BOOK
-// =====================================
+
 
 router.post(
   "/",
@@ -296,9 +295,8 @@ router.post(
   }
 );
 
-// =====================================
 // UPDATE BOOK
-// =====================================
+
 
 router.put(
   "/:id",
@@ -446,9 +444,9 @@ router.put(
   }
 );
 
-// =====================================
+
 // DELETE BOOK
-// =====================================
+
 
 router.delete("/:id", auth, adminOnly, async (req, res) => {
   try {
