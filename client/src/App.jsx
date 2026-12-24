@@ -1,13 +1,5 @@
 
 import React, { useState } from "react";
-import Books from "./pages/Books";
-import Settings from "./pages/Settings";
-import Students from "./pages/Students";
-import Reports from "./pages/Reports";
-import StudentActivity from "./pages/StudentActivity";
-import ReadingHistory from "./pages/ReadingHistory";
-import MyProfile from "./pages/MyProfile";
-
 import {
   BrowserRouter,
   Routes,
@@ -22,104 +14,127 @@ import {
   ShieldCheck,
   GraduationCap,
   ArrowLeft,
-  BookOpen
+  BookOpen,
+  Users,
+  Star,
+  Mail,
+  LockKeyhole,
+  Eye,
+  EyeOff,
+  LogIn,
+  UserPlus,
+  Clock,
+  Bookmark
 } from "lucide-react";
+
+import Books from "./pages/Books";
+import Settings from "./pages/Settings";
+import Students from "./pages/Students";
+import Reports from "./pages/Reports";
+import StudentActivity from "./pages/StudentActivity";
+import ReadingHistory from "./pages/ReadingHistory";
+import MyProfile from "./pages/MyProfile";
+import IssuedBooks from "./pages/IssuedBooks";
+import StudentBooks from "./pages/StudentBooks";
+import MyIssuedBooks from "./pages/MyIssuedBooks";
 
 import {
   AdminDashboardView,
   StudentDashboardView
 } from "./pages/Dashboards";
 
-import IssuedBooks from "./pages/IssuedBooks";
-import StudentBooks from "./pages/StudentBooks";
-import MyIssuedBooks from "./pages/MyIssuedBooks";
-
 import "./App.css";
 
-// API URL
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+const API_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+
+const LIBRARY_IMAGE = "/src/assets/libraspace_library_hero.png";
 
 // HOME PAGE
 function Home() {
   return (
-    <div className="home">
-      <nav className="nav">
-        <h2>
-          <Library size={26} />
-          Libra<span>Space</span>
-        </h2>
-        <span>YOUR SMART LIBRARY</span>
+    <div className="home-page">
+      <nav className="home-navbar">
+        <Link to="/" className="home-logo">
+          <Library size={30} />
+          <span>LibraSpace</span>
+        </Link>
+
+        <div className="home-nav-links">
+          <Link to="/student-login">Student Login</Link>
+          <Link to="/admin-login" className="admin-nav-link">
+            Admin Login
+          </Link>
+        </div>
       </nav>
 
-      <section className="hero">
-        <div className="tag">WELCOME TO LIBRASPACE</div>
+      <section className="home-hero">
+        <div className="home-hero-content">
+          <span className="home-small-heading">
+            YOUR SMART LIBRARY
+          </span>
 
-        <h1>
-          Discover a world
-          <br />
-          of <span>knowledge.</span>
-        </h1>
+          <h1>
+            Welcome to <span>LibraSpace</span>
+          </h1>
 
-        <p className="sub">
-          Your smart library management system.
-          <br />
-          Explore books, manage your reading journey
-          and discover something new every day.
-        </p>
+          <p>
+            Discover books, explore knowledge and make your
+            learning journey smarter with LibraSpace.
+          </p>
 
-        <div className="login-cards">
-          <div className="login-card admin">
-            <ShieldCheck size={35} />
-            <h2>Administrator</h2>
-            <p>
-              Manage books, students, issue records
-              and library activities from one place.
-            </p>
-            <Link to="/admin-login">Admin Login</Link>
+          <div className="home-buttons">
+            <Link to="/student-login" className="home-primary-btn">
+              Student Login <ArrowLeft size={18} />
+            </Link>
+
+            <Link to="/student-register" className="home-secondary-btn">
+              Create Account
+            </Link>
           </div>
+        </div>
 
-          <div className="login-card student">
-            <GraduationCap size={35} />
-            <h2>Student</h2>
-            <p>
-              Explore the library, access your books
-              and keep track of your reading journey.
-            </p>
-            <Link to="/student-login">Student Login</Link>
-
-            <p style={{ marginTop: "18px", fontSize: "13px" }}>
-              New student?{" "}
-              <Link
-                to="/student-register"
-                style={{
-                  background: "transparent",
-                  color: "white",
-                  padding: 0,
-                  margin: 0,
-                  textDecoration: "underline"
-                }}
-              >
-                Create Account
-              </Link>
-            </p>
-          </div>
+        <div className="home-hero-image">
+          <img src={LIBRARY_IMAGE} alt="LibraSpace Library" />
         </div>
       </section>
 
-      <footer>
-        © {new Date().getFullYear()} LibraSpace Library Management System
+      <section className="home-features">
+        <div>
+          <BookOpen />
+          <h3>Explore Books</h3>
+          <p>Discover books from different categories.</p>
+        </div>
+
+        <div>
+          <Users />
+          <h3>Smart Management</h3>
+          <p>Manage your library activities easily.</p>
+        </div>
+
+        <div>
+          <Star />
+          <h3>Learn & Grow</h3>
+          <p>Build your knowledge with every page.</p>
+        </div>
+      </section>
+
+      <footer className="home-footer">
+        © 2026 LibraSpace Library Management System
       </footer>
     </div>
   );
 }
 
-// LOGIN AND REGISTER PAGE
+// LOGIN AND REGISTRATION
 function Login({ role, register = false }) {
   const navigate = useNavigate();
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -127,8 +142,18 @@ function Login({ role, register = false }) {
 
   async function handleSubmit(e) {
     e.preventDefault();
-
     setError("");
+
+    if (register && !name.trim()) {
+      setError("Please enter your full name.");
+      return;
+    }
+
+    if (!email.trim() || !password.trim()) {
+      setError("Please enter email and password.");
+      return;
+    }
+
     setLoading(true);
 
     try {
@@ -160,6 +185,16 @@ function Login({ role, register = false }) {
         return;
       }
 
+      if (!data.token || !data.user) {
+        throw new Error("Login response is incomplete.");
+      }
+
+      if (data.user.role !== role) {
+        throw new Error(
+          `Please use the ${data.user.role} login page.`
+        );
+      }
+
       localStorage.setItem("token", data.token);
       localStorage.setItem("user", JSON.stringify(data.user));
 
@@ -175,117 +210,328 @@ function Login({ role, register = false }) {
     }
   }
 
-  return (
-    <div className="login-page">
-      <div className="login-box">
-        <Link to="/" className="back">
-          <ArrowLeft size={15} /> Back to Home
-        </Link>
+  // ADMIN LOGIN DESIGN
+  if (isAdmin) {
+    return (
+      <div className="admin-login-page">
+        <div className="admin-login-card">
+          <div className="admin-login-brand">
+            <Link to="/" className="admin-back-home">
+              <ArrowLeft size={18} /> Back to Home
+            </Link>
 
-        <div className="login-icon">
-          {isAdmin ? (
-            <ShieldCheck size={42} />
-          ) : (
-            <GraduationCap size={42} />
-          )}
+            <div className="admin-brand-content">
+              <div className="admin-brand-logo">
+                <Library size={45} />
+              </div>
+
+              <h1>LibraSpace</h1>
+              <p className="admin-brand-tagline">
+                YOUR SMART LIBRARY
+              </p>
+
+              <div className="admin-brand-divider"></div>
+
+              <h2>Manage Knowledge.</h2>
+              <p>Manage your library with confidence.</p>
+            </div>
+
+            <img
+              className="admin-brand-image"
+              src={LIBRARY_IMAGE}
+              alt="Library"
+            />
+          </div>
+
+          <div className="admin-login-form-section">
+            <div className="admin-shield">
+              <ShieldCheck size={34} />
+            </div>
+
+            <h2 className="admin-login-heading">
+              Admin Login
+            </h2>
+
+            <p className="admin-login-subtitle">
+              Welcome back! Login to your admin account.
+            </p>
+
+            <form
+              className="admin-login-form"
+              onSubmit={handleSubmit}
+            >
+              <label>Email Address</label>
+              <div className="admin-input-group">
+                <Mail size={19} />
+                <input
+                  type="email"
+                  placeholder="Enter your email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                />
+              </div>
+
+              <label>Password</label>
+              <div className="admin-input-group">
+                <LockKeyhole size={19} />
+                <input
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Enter your password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                />
+                <button
+                  type="button"
+                  className="admin-password-toggle"
+                  onClick={() => setShowPassword(!showPassword)}
+                >
+                  {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
+                </button>
+              </div>
+
+              <div className="admin-login-options">
+                <label className="remember-option">
+                  <input
+                    type="checkbox"
+                    checked={rememberMe}
+                    onChange={(e) => setRememberMe(e.target.checked)}
+                  />
+                  Remember Me
+                </label>
+
+                <Link to="/student-login">
+                  Student Login
+                </Link>
+              </div>
+
+              {error && (
+                <p className="admin-login-error">{error}</p>
+              )}
+
+              <button
+                type="submit"
+                className="admin-login-submit"
+                disabled={loading}
+              >
+                <LogIn size={20} />
+                {loading ? "Logging in..." : "Login"}
+              </button>
+            </form>
+
+            <div className="admin-login-bottom">
+              Secure Admin Access
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // STUDENT LOGIN AND REGISTRATION DESIGN
+  return (
+    <div className="student-login-page">
+      <div className="student-login-layout">
+
+        <div className="student-brand-panel">
+          <Link to="/" className="student-back-home">
+            <ArrowLeft size={18} /> Back to Home
+          </Link>
+
+          <div className="student-brand-main">
+            <div className="student-brand-logo">
+              <BookOpen size={66} />
+            </div>
+
+            <h1>
+              Libra<span>Space</span>
+            </h1>
+
+            <p className="student-brand-tagline">
+              YOUR SMART LIBRARY
+            </p>
+
+            <div className="student-brand-line"></div>
+
+            <h2>Read · Learn · Grow</h2>
+
+            <p className="student-brand-description">
+              Explore a world of knowledge with LibraSpace.
+            </p>
+          </div>
+
+          <div className="student-library-photo">
+            <img src={LIBRARY_IMAGE} alt="Beautiful library" />
+          </div>
+
+          <div className="student-brand-features">
+            <div>
+              <BookOpen size={27} />
+              <span>Browse<br />Books</span>
+            </div>
+
+            <div>
+              <Clock size={27} />
+              <span>Track Your<br />Reading</span>
+            </div>
+
+            <div>
+              <Star size={27} />
+              <span>Discover<br />More</span>
+            </div>
+          </div>
         </div>
 
-        <h1>
-          {register
-            ? "Create Account"
-            : isAdmin
-            ? "Admin Login"
-            : "Student Login"}
-        </h1>
+        <div className="student-form-panel">
+          <div className="student-form-card">
+            <div className="student-form-back">
+              <Link to="/">
+                <ArrowLeft size={17} /> Back to Home
+              </Link>
+            </div>
 
-        <p className="sub">
-          {register
-            ? "Register to become a part of LibraSpace."
-            : isAdmin
-            ? "Welcome back, Administrator."
-            : "Welcome back! Login to your library account."}
-        </p>
+            <div className="student-form-icon">
+              <GraduationCap size={55} />
+            </div>
 
-        <form onSubmit={handleSubmit}>
-          {register && (
-            <>
-              <label>Full Name</label>
-              <input
-                type="text"
-                placeholder="Enter your full name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-              />
-            </>
-          )}
+            <h2>
+              {register ? "Create Account" : "Student Login"}
+            </h2>
 
-          <label>Email Address</label>
-          <input
-            type="email"
-            placeholder="Enter your email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-
-          <label>Password</label>
-          <input
-            type="password"
-            placeholder="Enter your password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            minLength={8}
-            required
-          />
-
-          {error && (
-            <p
-              style={{
-                color: "#c0392b",
-                fontSize: "13px",
-                margin: "5px 0"
-              }}
-            >
-              {error}
+            <p className="student-form-subtitle">
+              {register
+                ? "Join LibraSpace and start your learning journey."
+                : "Welcome back! Login to your library account."}
             </p>
-          )}
 
-          <button type="submit" disabled={loading}>
-            {loading
-              ? "Please wait..."
-              : register
-              ? "Create Account"
-              : "Login"}
-          </button>
-        </form>
+            <div className="student-gold-divider">
+              <span></span>
+              <Star size={17} />
+              <span></span>
+            </div>
 
-        {!isAdmin && (
-          <div className="register-note">
-            {register ? (
-              <>
-                Already have an account?{" "}
-                <Link to="/student-login">Login here</Link>
-              </>
-            ) : (
-              <>
-                Don't have an account?{" "}
-                <Link to="/student-register">Register here</Link>
-              </>
-            )}
+            <form onSubmit={handleSubmit} className="student-login-form">
+              {register && (
+                <>
+                  <label>Full Name</label>
+                  <div className="student-input-group">
+                    <UserPlus size={20} />
+                    <input
+                      type="text"
+                      placeholder="Enter your full name"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      required
+                    />
+                  </div>
+                </>
+              )}
+
+              <label>Email Address</label>
+              <div className="student-input-group">
+                <Mail size={20} />
+                <input
+                  type="email"
+                  placeholder="Enter your email address"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                />
+              </div>
+
+              <label>Password</label>
+              <div className="student-input-group">
+                <LockKeyhole size={20} />
+                <input
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Enter your password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                />
+
+                <button
+                  type="button"
+                  className="student-password-toggle"
+                  onClick={() => setShowPassword(!showPassword)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                >
+                  {showPassword
+                    ? <EyeOff size={20} />
+                    : <Eye size={20} />}
+                </button>
+              </div>
+
+              {!register && (
+                <div className="student-login-options">
+                  <label className="student-remember">
+                    <input
+                      type="checkbox"
+                      checked={rememberMe}
+                      onChange={(e) => setRememberMe(e.target.checked)}
+                    />
+                    Remember Me
+                  </label>
+
+                  <span className="student-forgot-disabled">
+                    Forgot Password?
+                  </span>
+                </div>
+              )}
+
+              {error && (
+                <p className="student-login-error">{error}</p>
+              )}
+
+              <button
+                type="submit"
+                className="student-login-submit"
+                disabled={loading}
+              >
+                <LogIn size={21} />
+                {loading
+                  ? "Please wait..."
+                  : register
+                    ? "Create Account"
+                    : "Login"}
+              </button>
+            </form>
+
+            <div className="student-form-bottom">
+              {register ? (
+                <>
+                  Already have an account?{" "}
+                  <Link to="/student-login">Login</Link>
+                </>
+              ) : (
+                <>
+                  Don't have an account?
+                  <Link to="/student-register">
+                    <UserPlus size={19} /> Create Account
+                  </Link>
+                </>
+              )}
+            </div>
           </div>
-        )}
+        </div>
       </div>
+
+      <footer className="student-login-footer">
+        <BookOpen size={22} />
+        © 2026 LibraSpace Library Management System
+        <span>Knowledge is the key to a brighter future.</span>
+      </footer>
     </div>
   );
 }
 
-// PROTECTED ROUTES
+// PROTECTED ROUTE
 function ProtectedRoute({ children, role }) {
   const token = localStorage.getItem("token");
-  const userData = localStorage.getItem("user");
+  const storedUser = localStorage.getItem("user");
 
-  if (!token || !userData) {
+  if (!token || !storedUser) {
     return (
       <Navigate
         to={role === "admin" ? "/admin-login" : "/student-login"}
@@ -297,7 +543,7 @@ function ProtectedRoute({ children, role }) {
   let user;
 
   try {
-    user = JSON.parse(userData);
+    user = JSON.parse(storedUser);
   } catch {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
@@ -316,64 +562,14 @@ function ProtectedRoute({ children, role }) {
   return children;
 }
 
-// TEMPORARY MODULE PAGE
-function SimplePage({ title }) {
-  const navigate = useNavigate();
-
-  return (
-    <div className="dashboard">
-      <div className="dash-content">
-        <Link to="/" className="back">
-          <ArrowLeft size={15} /> Home
-        </Link>
-
-        <h1>{title}</h1>
-
-        <div className="dash-card">
-          <BookOpen size={30} />
-          <h3>{title}</h3>
-
-          <p>
-            This module is not connected to the frontend yet.
-            It will be implemented in the next development step.
-          </p>
-
-          <button
-            onClick={() => navigate(-1)}
-            style={{
-              marginTop: "15px",
-              padding: "10px 18px",
-              border: "none",
-              borderRadius: "8px",
-              background: "#193c38",
-              color: "white",
-              cursor: "pointer"
-            }}
-          >
-            Go Back
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// ALL ROUTES
+// APP ROUTES
 function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
 
-      <Route
-        path="/admin-login"
-        element={<Login role="admin" />}
-      />
-
-      <Route
-        path="/student-login"
-        element={<Login role="student" />}
-      />
-
+      <Route path="/admin-login" element={<Login role="admin" />} />
+      <Route path="/student-login" element={<Login role="student" />} />
       <Route
         path="/student-register"
         element={<Login role="student" register />}
@@ -384,15 +580,6 @@ function AppRoutes() {
         element={
           <ProtectedRoute role="admin">
             <AdminDashboardView />
-          </ProtectedRoute>
-        }
-      />
-
-      <Route
-        path="/student-dashboard"
-        element={
-          <ProtectedRoute role="student">
-            <StudentDashboardView />
           </ProtectedRoute>
         }
       />
@@ -415,7 +602,6 @@ function AppRoutes() {
         }
       />
 
-      {/* STUDENT ACTIVITY */}
       <Route
         path="/student-activity"
         element={
@@ -452,7 +638,15 @@ function AppRoutes() {
         }
       />
 
-      {/* STUDENT BROWSE BOOKS */}
+      <Route
+        path="/student-dashboard"
+        element={
+          <ProtectedRoute role="student">
+            <StudentDashboardView />
+          </ProtectedRoute>
+        }
+      />
+
       <Route
         path="/student-books"
         element={
@@ -462,7 +656,6 @@ function AppRoutes() {
         }
       />
 
-      {/* STUDENT ISSUED BOOKS */}
       <Route
         path="/my-issued-books"
         element={
@@ -495,7 +688,6 @@ function AppRoutes() {
   );
 }
 
-// MAIN APP
 function App() {
   return (
     <BrowserRouter>
